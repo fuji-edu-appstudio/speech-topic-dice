@@ -1,0 +1,1831 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小5 朝の1分間スピーチ お題ガチャ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #162033;
+      --muted: #5f6f86;
+      --paper: #fffdfa;
+      --line: #d9dde7;
+      --mint: #34c7a6;
+      --mint-dark: #087a67;
+      --coral: #ff6f61;
+      --blue: #2f78ff;
+      --yellow: #ffd34f;
+      --lavender: #8a6cff;
+      --shadow: 0 20px 50px rgba(22, 32, 51, .14);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 211, 79, .42), transparent 24rem),
+        radial-gradient(circle at 85% 14%, rgba(52, 199, 166, .26), transparent 22rem),
+        radial-gradient(circle at 72% 84%, rgba(138, 108, 255, .18), transparent 26rem),
+        linear-gradient(135deg, #f1fbff 0%, #fffdf3 44%, #f4fff7 100%);
+      overflow-x: hidden;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 24px 0 32px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      color: white;
+      font-weight: 900;
+      background: conic-gradient(from 90deg, var(--coral), var(--yellow), var(--mint), var(--blue), var(--lavender), var(--coral));
+      box-shadow: 0 10px 24px rgba(47, 120, 255, .24);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.4rem, 2.5vw, 2.3rem);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .date-line {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .page-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 16px;
+    }
+
+    .nav-button {
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .82);
+      color: var(--muted);
+      font-weight: 900;
+      box-shadow: 0 6px 18px rgba(22, 32, 51, .06);
+    }
+
+    .nav-button.active {
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--blue), var(--lavender));
+      box-shadow: 0 10px 24px rgba(47, 120, 255, .22);
+    }
+
+    .icon-button,
+    .small-button,
+    .primary-button,
+    .ghost-button {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .86);
+      color: var(--ink);
+      box-shadow: 0 6px 18px rgba(22, 32, 51, .06);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+    }
+
+    .icon-button {
+      width: 44px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .small-button,
+    .ghost-button {
+      padding: 0 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .primary-button {
+      min-width: min(100%, 320px);
+      padding: 0 24px;
+      border: 0;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--coral), #f58b3a);
+      box-shadow: 0 14px 30px rgba(242, 109, 91, .33);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(22, 32, 51, .12);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid rgba(59, 111, 216, .28);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: .72;
+      transform: none;
+    }
+
+    .layout {
+      display: block;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .page.active.side {
+      display: grid;
+    }
+
+    .page-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.6rem, 2.6vw, 2.7rem);
+      letter-spacing: 0;
+    }
+
+    .stage,
+    .panel {
+      border: 1px solid rgba(217, 221, 231, .88);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .82);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .stage {
+      position: relative;
+      overflow: hidden;
+      min-height: min(760px, calc(100vh - 150px));
+      padding: clamp(20px, 3vw, 42px);
+      display: grid;
+      grid-template-rows: auto minmax(380px, 1fr) auto;
+      gap: clamp(18px, 2.5vw, 34px);
+    }
+
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(22, 32, 51, .035) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(22, 32, 51, .035) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.95), transparent 82%);
+      pointer-events: none;
+    }
+
+    .stage-head,
+    .stage-foot,
+    .dice-zone {
+      position: relative;
+      z-index: 1;
+    }
+
+    .stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .mode-switch {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 5px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 20px rgba(22, 32, 51, .08);
+    }
+
+    .mode-button {
+      min-height: 36px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 900;
+      box-shadow: none;
+      white-space: nowrap;
+    }
+
+    .mode-button.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), var(--lavender));
+      box-shadow: 0 8px 18px rgba(47, 120, 255, .22);
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: #0d5d51;
+      background: rgba(52, 199, 166, .16);
+      border: 1px solid rgba(52, 199, 166, .28);
+      font-size: .86rem;
+      font-weight: 900;
+    }
+
+    .counter {
+      color: var(--muted);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .dice-zone {
+      display: grid;
+      grid-template-columns: minmax(220px, .55fr) minmax(0, 1.45fr);
+      gap: clamp(24px, 4vw, 52px);
+      align-items: center;
+    }
+
+    .dice-wrap {
+      display: grid;
+      place-items: center;
+      min-height: 360px;
+      perspective: 900px;
+    }
+
+    .visual {
+      grid-area: 1 / 1;
+    }
+
+    .visual.hidden {
+      display: none;
+    }
+
+    .dice {
+      --dice-size: clamp(190px, 20vw, 290px);
+      --dice-depth: clamp(95px, 10vw, 145px);
+      position: relative;
+      width: var(--dice-size);
+      aspect-ratio: 1;
+      transform-style: preserve-3d;
+      transform: rotateX(-18deg) rotateY(32deg);
+      transition: transform .65s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .dice.rolling {
+      animation: tumble .72s linear infinite;
+    }
+
+    .dice.slowing {
+      transition: transform .95s cubic-bezier(.14, .78, .2, 1);
+    }
+
+    .dice.settling {
+      transition: transform 1.55s cubic-bezier(.08, .82, .18, 1);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 18%;
+      border: 2px solid rgba(22, 32, 51, .16);
+      border-radius: 18%;
+      background: linear-gradient(145deg, #ffffff, #eaf8ff);
+      box-shadow: inset -12px -12px 28px rgba(22, 32, 51, .08), inset 10px 10px 22px rgba(255, 255, 255, .9);
+    }
+
+    .dot {
+      width: 62%;
+      aspect-ratio: 1;
+      align-self: center;
+      justify-self: center;
+      border-radius: 50%;
+      background: var(--ink);
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, .22);
+    }
+
+    .front { transform: translateZ(var(--dice-depth)); }
+    .back { transform: rotateY(180deg) translateZ(var(--dice-depth)); }
+    .right { transform: rotateY(90deg) translateZ(var(--dice-depth)); }
+    .left { transform: rotateY(-90deg) translateZ(var(--dice-depth)); }
+    .top { transform: rotateX(90deg) translateZ(var(--dice-depth)); }
+    .bottom { transform: rotateX(-90deg) translateZ(var(--dice-depth)); }
+
+    .roulette {
+      position: relative;
+      width: clamp(220px, 23vw, 330px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .roulette-wheel {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 10px solid #ffffff;
+      background: conic-gradient(
+        var(--coral) 0 12.5%,
+        var(--yellow) 12.5% 25%,
+        var(--mint) 25% 37.5%,
+        var(--blue) 37.5% 50%,
+        var(--lavender) 50% 62.5%,
+        #ff9f43 62.5% 75%,
+        #42d392 75% 87.5%,
+        #4dabf7 87.5% 100%
+      );
+      box-shadow: inset 0 0 0 3px rgba(22, 32, 51, .12), 0 18px 40px rgba(22, 32, 51, .18);
+      transform: rotate(0deg);
+      transition: transform .8s cubic-bezier(.16, .9, .18, 1);
+    }
+
+    .roulette-wheel.rolling {
+      animation: wheel-spin .55s linear infinite;
+    }
+
+    .roulette-wheel.slowing {
+      transition: transform 1s cubic-bezier(.14, .78, .2, 1);
+    }
+
+    .roulette-wheel.settling {
+      transition: transform 2.2s cubic-bezier(.08, .82, .18, 1);
+    }
+
+    .roulette-center {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 34%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--ink);
+      border: 6px solid #fff;
+      box-shadow: 0 8px 18px rgba(22, 32, 51, .22);
+      font-weight: 900;
+    }
+
+    .roulette-pointer {
+      position: absolute;
+      top: -3px;
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 0;
+      border-bottom: 32px solid var(--ink);
+      filter: drop-shadow(0 6px 8px rgba(22, 32, 51, .18));
+      z-index: 2;
+    }
+
+    .result {
+      min-width: 0;
+    }
+
+    .result-kicker {
+      margin: 0 0 8px;
+      color: #e45747;
+      font-size: clamp(1rem, 1.3vw, 1.35rem);
+      font-weight: 900;
+    }
+
+    .topic {
+      margin: 0;
+      min-height: 1.55em;
+      font-size: clamp(3.6rem, 7.2vw, 8.6rem);
+      line-height: 1.06;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .hint {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: clamp(1.18rem, 1.8vw, 1.75rem);
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .speech-helper {
+      margin-top: 22px;
+      padding: clamp(14px, 1.5vw, 22px);
+      border: 1px solid rgba(255, 211, 79, .58);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 253, 243, .92), rgba(239, 255, 248, .92));
+      box-shadow: 0 12px 28px rgba(22, 32, 51, .08);
+    }
+
+    .speech-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    .speech-title span {
+      color: #e45747;
+      font-size: clamp(1rem, 1.2vw, 1.25rem);
+    }
+
+    .speech-title strong {
+      padding: 5px 8px;
+      border-radius: 999px;
+      color: #0d5d51;
+      background: rgba(52, 199, 166, .15);
+      font-size: .78rem;
+      white-space: nowrap;
+    }
+
+    .speech-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .speech-step {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 8px;
+      align-items: start;
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid rgba(217, 221, 231, .84);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .82);
+    }
+
+    .step-number {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--blue);
+      font-size: .9rem;
+      font-weight: 900;
+    }
+
+    .speech-step:nth-child(2) .step-number {
+      background: var(--coral);
+    }
+
+    .speech-step:nth-child(3) .step-number {
+      background: var(--mint-dark);
+    }
+
+    .step-label {
+      margin: 0 0 4px;
+      color: var(--ink);
+      font-size: clamp(.9rem, 1vw, 1.08rem);
+      font-weight: 900;
+    }
+
+    .step-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(.95rem, 1.1vw, 1.15rem);
+      line-height: 1.45;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .stage-foot {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .side {
+      display: none;
+      gap: 18px;
+      align-content: start;
+      grid-template-columns: minmax(260px, .72fr) minmax(0, 1.28fr);
+    }
+
+    .side.page.active {
+      display: grid;
+    }
+
+    .side > .panel:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .panel {
+      padding: 18px;
+    }
+
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 5px;
+      border-radius: 12px;
+      background: #eff3f8;
+    }
+
+    .tab {
+      min-height: 38px;
+      border: 0;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 900;
+      box-shadow: none;
+    }
+
+    .tab.active {
+      color: var(--ink);
+      background: #fff;
+      box-shadow: 0 5px 14px rgba(22, 32, 51, .1);
+    }
+
+    .topic-list {
+      display: grid;
+      gap: 8px;
+      max-height: min(680px, calc(100vh - 310px));
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .topic-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.72);
+    }
+
+    .topic-check {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--mint-dark);
+    }
+
+    .topic-item.unchecked {
+      opacity: .55;
+      background: rgba(255, 255, 255, .48);
+    }
+
+    .topic-name {
+      min-width: 0;
+      font-weight: 900;
+      font-size: clamp(1rem, 1.2vw, 1.2rem);
+      overflow-wrap: anywhere;
+    }
+
+    .topic-meta {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .delete-button {
+      width: 36px;
+      height: 36px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      color: #9b2e25;
+      background: #fff0ed;
+      font-weight: 900;
+      box-shadow: none;
+    }
+
+    .form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .list-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .list-tools .small-button {
+      min-height: 36px;
+      padding: 0 10px;
+      font-size: .84rem;
+    }
+
+    .form input {
+      min-width: 0;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .settings {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field span {
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 900;
+    }
+
+    .field select {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .checks {
+      display: grid;
+      gap: 8px;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .check input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--mint-dark);
+    }
+
+    .history {
+      display: grid;
+      gap: 10px;
+      min-height: 35px;
+    }
+
+    .history-chip {
+      max-width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #fff5cf;
+      color: #7a4d00;
+      border: 1px solid rgba(59, 111, 216, .18);
+      font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+      font-weight: 900;
+      overflow-wrap: anywhere;
+    }
+
+    .minute-flow {
+      display: grid;
+      gap: 8px;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      padding: 9px 10px;
+      border: 1px solid rgba(217, 221, 231, .84);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .74);
+    }
+
+    .flow-time {
+      display: inline-grid;
+      place-items: center;
+      min-height: 30px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--lavender);
+      font-size: .82rem;
+      font-weight: 900;
+    }
+
+    .flow-row:nth-child(2) .flow-time {
+      background: var(--coral);
+    }
+
+    .flow-row:nth-child(3) .flow-time {
+      background: var(--mint-dark);
+    }
+
+    .flow-text {
+      min-width: 0;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.45;
+      font-weight: 800;
+    }
+
+    .empty {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(24px);
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(22, 32, 51, .92);
+      box-shadow: 0 14px 30px rgba(22, 32, 51, .22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      font-weight: 900;
+      z-index: 5;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes tumble {
+      from { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+      to { transform: rotateX(360deg) rotateY(540deg) rotateZ(720deg); }
+    }
+
+    @keyframes wheel-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 900px) {
+      .layout,
+      .dice-zone {
+        grid-template-columns: 1fr;
+      }
+
+      .stage {
+        min-height: auto;
+      }
+
+      .stage-head {
+        align-items: flex-start;
+      }
+
+      .dice-wrap {
+        min-height: 230px;
+      }
+
+      .topic {
+        min-height: 2.05em;
+      }
+
+      .speech-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .app {
+        width: min(100% - 20px, 1180px);
+        padding-top: 12px;
+      }
+
+      .topbar,
+      .stage-head,
+      .stage-foot {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .mode-switch {
+        width: 100%;
+      }
+
+      .top-actions,
+      .quick-actions,
+      .primary-button,
+      .ghost-button,
+      .small-button {
+        width: 100%;
+      }
+
+      .top-actions,
+      .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .quick-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .001ms !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">小5</div>
+        <div>
+          <h1>小5 朝の1分間スピーチ お題ガチャ</h1>
+          <p class="date-line" id="dateLine"></p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="soundButton" title="音を切り替える" aria-label="音を切り替える">♪</button>
+        <button class="icon-button" id="screenButton" title="全画面にする" aria-label="全画面にする">□</button>
+        <button class="small-button" id="resetButton">初期にもどす</button>
+      </div>
+    </header>
+
+    <nav class="page-nav" aria-label="ページ切り替え">
+      <button class="nav-button active" type="button" data-page="draw">抽選</button>
+      <button class="nav-button" type="button" data-page="topics">お題を選ぶ</button>
+      <button class="nav-button" type="button" data-page="history">履歴を見る</button>
+    </nav>
+
+    <section class="layout" aria-label="お題抽選アプリ">
+      <div class="stage page active" id="drawPage" data-page-panel="draw">
+        <div class="stage-head">
+          <span class="label" id="modeLabel">すべてのお題</span>
+          <div class="mode-switch" id="modeSwitch" aria-label="演出モード">
+            <button class="mode-button active" type="button" data-mode="dice">サイコロ</button>
+            <button class="mode-button" type="button" data-mode="roulette">ルーレット</button>
+          </div>
+        </div>
+
+        <div class="dice-zone">
+          <div class="dice-wrap" aria-hidden="true">
+            <div class="dice visual" id="dice">
+              <div class="face front" data-face="1"></div>
+              <div class="face back" data-face="6"></div>
+              <div class="face right" data-face="3"></div>
+              <div class="face left" data-face="4"></div>
+              <div class="face top" data-face="5"></div>
+              <div class="face bottom" data-face="2"></div>
+            </div>
+            <div class="roulette visual hidden" id="roulette">
+              <div class="roulette-pointer"></div>
+              <div class="roulette-wheel" id="rouletteWheel"></div>
+              <div class="roulette-center">お題</div>
+            </div>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <p class="result-kicker" id="resultKicker">今日の主役トーク、いってみよう</p>
+            <p class="topic" id="topicText">サイコロを振る</p>
+            <p class="hint" id="hintText">ボタンを押すと、5年生が話しやすいお題がくるくる変わって決まります。</p>
+            <div class="speech-helper" id="speechHelper">
+              <div class="speech-title">
+                <span>スピーチのヒント</span>
+                <strong>10秒 + 40秒 + 10秒</strong>
+              </div>
+              <div class="speech-steps">
+                <div class="speech-step">
+                  <span class="step-number">1</span>
+                  <div>
+                    <p class="step-label">はじめ</p>
+                    <p class="step-text" id="openingTip">「私が話したいのは...」で始めよう。</p>
+                  </div>
+                </div>
+                <div class="speech-step">
+                  <span class="step-number">2</span>
+                  <div>
+                    <p class="step-label">くわしく</p>
+                    <p class="step-text" id="detailTip">理由や出来事を一つだけ選んで話そう。</p>
+                  </div>
+                </div>
+                <div class="speech-step">
+                  <span class="step-number">3</span>
+                  <div>
+                    <p class="step-label">しめ</p>
+                    <p class="step-text" id="closingTip">最後に「だから...です」でまとめよう。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-foot">
+          <button class="primary-button" id="rollButton">お題ガチャ スタート</button>
+          <span class="counter" id="counterText">0 / 0</span>
+        </div>
+      </div>
+
+      <aside class="side page" id="topicsPage" data-page-panel="topics">
+        <section class="panel">
+          <h2 class="page-title">お題を選ぶ</h2>
+          <p class="empty">チェックしたお題だけが抽選に出ます。モニターに映す前にここで準備できます。</p>
+        </section>
+
+        <section class="panel">
+          <h2>ジャンル</h2>
+          <div class="tabs" id="tabs" role="tablist" aria-label="ジャンル">
+            <button class="tab active" data-category="all" role="tab" aria-selected="true">全部</button>
+            <button class="tab" data-category="daily" role="tab" aria-selected="false">すき</button>
+            <button class="tab" data-category="think" role="tab" aria-selected="false">チャレンジ</button>
+            <button class="tab" data-category="fun" role="tab" aria-selected="false">もしも</button>
+            <button class="tab" data-category="school" role="tab" aria-selected="false">学校</button>
+            <button class="tab" data-category="custom" role="tab" aria-selected="false">追加</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>お題リスト</h2>
+          <div class="list-tools">
+            <button class="small-button" type="button" id="selectVisibleButton">表示中を全部入れる</button>
+            <button class="small-button" type="button" id="clearVisibleButton">表示中を外す</button>
+          </div>
+          <div class="topic-list" id="topicList"></div>
+          <form class="form" id="addForm">
+            <input id="newTopicInput" maxlength="34" autocomplete="off" placeholder="新しいお題">
+            <button class="small-button" type="submit">追加</button>
+          </form>
+        </section>
+      </aside>
+
+      <aside class="side page" id="historyPage" data-page-panel="history">
+        <section class="panel">
+          <h2 class="page-title">最近出たお題</h2>
+          <p class="empty">直近のお題を大きく表示します。</p>
+        </section>
+
+        <section class="panel">
+          <h2>1分の話し方</h2>
+          <div class="minute-flow">
+            <div class="flow-row">
+              <span class="flow-time">10秒</span>
+              <span class="flow-text">お題と、最初に思ったことを言う</span>
+            </div>
+            <div class="flow-row">
+              <span class="flow-time">40秒</span>
+              <span class="flow-text">理由・出来事・気持ちを一つくわしく話す</span>
+            </div>
+            <div class="flow-row">
+              <span class="flow-time">10秒</span>
+              <span class="flow-text">最後に一言でまとめる</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>最近出たお題</h2>
+          <div class="history" id="historyList">
+            <p class="empty">まだありません</p>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const categoryLabels = {
+      all: "すべてのお題",
+      daily: "すき・身近なお題",
+      think: "チャレンジのお題",
+      fun: "もしも・ワクワクのお題",
+      school: "学校・友だちのお題",
+      custom: "追加したお題"
+    };
+
+    const defaultTopics = [
+      ["最近、思わず笑ったこと", "daily", "いつ、どこで、だれと笑ったかを話すと楽しく伝わります。"],
+      ["今いちばんハマっていること", "daily", "好きな理由と、始めたきっかけを一つずつ話してみましょう。"],
+      ["おすすめしたい給食メニュー", "daily", "味、食感、思い出のどれかを入れると聞きやすいです。"],
+      ["最近見つけた小さなラッキー", "daily", "大きな出来事でなくても大丈夫。気づいたことが主役です。"],
+      ["朝から元気が出る自分の方法", "daily", "音楽、あいさつ、朝ごはんなど、実際にしていることを話せます。"],
+      ["好きな季節とその理由", "daily", "景色、行事、食べ物、服装などから一つ選びましょう。"],
+      ["忘れられないプレゼント", "daily", "何をもらったかより、どんな気持ちになったかを話すと伝わります。"],
+      ["最近びっくりしたこと", "daily", "予想と違ったことや、初めて知ったことを一つ選びましょう。"],
+      ["一番落ち着く場所", "daily", "家、学校、外など、なぜ落ち着くのかを話してみましょう。"],
+      ["好きな天気とその理由", "daily", "その天気の日にしたいことを入れると話が広がります。"],
+      ["今までで最高の一日", "daily", "何があって、どうして最高だったのかを順番に話しましょう。"],
+      ["自分だけのちょっとした特技", "daily", "小さな特技でも大丈夫。見つけたきっかけも話せます。"],
+      ["もし一日だけ校長先生になったら", "fun", "学校をもっと楽しくするアイデアを一つ話してみましょう。"],
+      ["もし学校に新しい教室を作れるなら", "fun", "名前、使い方、みんなが喜びそうなポイントを考えましょう。"],
+      ["もしランドセルにひみつ道具が入るなら", "fun", "どんな道具で、どんな時に使うかを話すと盛り上がります。"],
+      ["もし給食を一つだけ作れるなら", "fun", "メニュー名とおすすめポイントを発表してみましょう。"],
+      ["もし教室に一日だけ何かを置けるなら", "fun", "みんなで使えるものにすると話しやすいです。"],
+      ["もし未来の自分に質問できるなら", "fun", "何年後の自分かを決めると話しやすくなります。"],
+      ["もし新しい祝日を作れるなら", "fun", "何をする日か、なぜ必要かを話してみましょう。"],
+      ["もし空を飛べたら最初に行きたい場所", "fun", "場所と、そこで何をしたいかを具体的にしましょう。"],
+      ["もし一か月ゲームや動画がなかったら", "fun", "代わりに何をして過ごすかを考えると話しやすいです。"],
+      ["もし自分のラジオ番組を持てるなら", "fun", "番組名、話したい内容、聞いてほしい人を考えましょう。"],
+      ["もし透明になれる日が一日あったら", "fun", "いたずらよりも、見てみたい場所や助けたいことにすると話しやすいです。"],
+      ["もし一つだけ発明できるなら", "fun", "だれを助ける発明かを決めると、すてきな話になります。"],
+      ["もし地下基地を作れるなら", "fun", "どんな部屋を作るか、だれと使うかを話しましょう。"],
+      ["もし世界を少しよくできるなら", "fun", "自分にできそうな小さなことを一つ選びましょう。"],
+      ["5年生のうちに挑戦したいこと", "think", "小さな挑戦でも大丈夫。まず何から始めるかも話せます。"],
+      ["苦手だけど少しがんばりたいこと", "think", "できるようになりたい理由を一つ入れると前向きになります。"],
+      ["自分の成長を感じた瞬間", "think", "昔の自分と今の自分を比べると伝わりやすいです。"],
+      ["うまくいかなかったけど学んだこと", "think", "次はどうしたいかを最後に言うとすてきな話になります。"],
+      ["自分のいいところを一つ紹介", "think", "少し照れても大丈夫。行動やエピソードで話しましょう。"],
+      ["今の自分の一番大きな目標", "think", "なぜその目標にしたのか、最初の一歩は何かを話しましょう。"],
+      ["新しいことに挑戦するコツ", "think", "自分がやっている工夫や、やってみたい方法を話せます。"],
+      ["正直でいるために大切なこと", "think", "身近な場面を一つ思い出して話すと伝わります。"],
+      ["友だちに必要なよいところ", "think", "やさしさ、聞く力、約束などから三つ以内で選びましょう。"],
+      ["ありがとうを伝えたい人", "think", "何をしてもらったか、どんな気持ちになったかを話しましょう。"],
+      ["大切にしているもの", "think", "ものでも思い出でも大丈夫。なぜ大切かを話しましょう。"],
+      ["10年後の自分に言いたいこと", "think", "どんな自分でいてほしいかを想像して話せます。"],
+      ["クラスのいいところベスト1", "school", "雰囲気、声かけ、協力、笑顔などから選んで話しましょう。"],
+      ["好きな授業の楽しいところ", "school", "どんな活動の時に楽しいかを具体的に話せます。"],
+      ["係活動でやってみたい工夫", "school", "クラスが少し便利に、楽しくなるアイデアがぴったりです。"],
+      ["運動会や行事で楽しみなこと", "school", "がんばりたいこと、応援したいことを一つ入れましょう。"],
+      ["学校で見つけた季節のサイン", "school", "空、植物、服装、音、行事などをよく見ると見つかります。"],
+      ["掃除で気づいた気持ちいい場所", "school", "きれいにすると変わる場所や気分を話してみましょう。"],
+      ["おすすめしたい本・マンガ", "school", "好きな場面と、どんな人におすすめかを話せます。"],
+      ["高学年としてがんばりたいこと", "school", "下級生への声かけ、委員会、行動のめあてなどが話しやすいです。"],
+      ["宿題はあった方がいいと思う？", "school", "賛成・反対を決めて、理由を一つだけ話しましょう。"],
+      ["学校で一番好きな場所", "school", "その場所で何をするのが好きかを話すと伝わります。"],
+      ["休み時間の最高の過ごし方", "school", "場所、相手、遊び方を決めて話すと1分にまとまります。"],
+      ["中学生になる前に楽しみなこと", "school", "不安なことより、楽しみなことを一つ選ぶと明るく話せます。"]
+    ].map(([title, category, hint], index) => ({
+      id: `default-${index}`,
+      title,
+      category,
+      hint,
+      builtIn: true
+    }));
+
+    const STORAGE_KEY = "morningSpeechDiceStateV1";
+    const dice = document.getElementById("dice");
+    const roulette = document.getElementById("roulette");
+    const rouletteWheel = document.getElementById("rouletteWheel");
+    const rollButton = document.getElementById("rollButton");
+    const topicText = document.getElementById("topicText");
+    const hintText = document.getElementById("hintText");
+    const openingTip = document.getElementById("openingTip");
+    const detailTip = document.getElementById("detailTip");
+    const closingTip = document.getElementById("closingTip");
+    const resultKicker = document.getElementById("resultKicker");
+    const topicList = document.getElementById("topicList");
+    const historyList = document.getElementById("historyList");
+    const counterText = document.getElementById("counterText");
+    const modeLabel = document.getElementById("modeLabel");
+    const modeSwitch = document.getElementById("modeSwitch");
+    const pageNav = document.querySelector(".page-nav");
+    const pagePanels = [...document.querySelectorAll("[data-page-panel]")];
+    const newTopicInput = document.getElementById("newTopicInput");
+    const addForm = document.getElementById("addForm");
+    const selectVisibleButton = document.getElementById("selectVisibleButton");
+    const clearVisibleButton = document.getElementById("clearVisibleButton");
+    const tabs = document.getElementById("tabs");
+    const soundButton = document.getElementById("soundButton");
+    const screenButton = document.getElementById("screenButton");
+    const resetButton = document.getElementById("resetButton");
+    const toast = document.getElementById("toast");
+    const dateLine = document.getElementById("dateLine");
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+
+    let state = loadState();
+    let currentCategory = state.category || "all";
+    let animationMode = state.animationMode || "dice";
+    let currentTopic = null;
+    let isRolling = false;
+    let audioContext = null;
+    let rollTimer = null;
+    let rouletteAngle = 0;
+    let confettiBits = [];
+    let confettiFrame = 0;
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        const allDefaultIds = defaultTopics.map(topic => topic.id);
+        const savedSelected = Array.isArray(saved.selectedIds) ? saved.selectedIds : allDefaultIds;
+        return {
+          customTopics: Array.isArray(saved.customTopics) ? saved.customTopics : [],
+          history: Array.isArray(saved.history) ? saved.history.slice(0, 8) : [],
+          usedIds: Array.isArray(saved.usedIds) ? saved.usedIds : [],
+          selectedIds: savedSelected,
+          category: saved.category || "all",
+          animationMode: saved.animationMode || "dice",
+          soundOn: saved.soundOn !== false,
+          noRepeat: saved.noRepeat !== false,
+        };
+      } catch {
+        return {
+          customTopics: [],
+          history: [],
+          usedIds: [],
+          selectedIds: defaultTopics.map(topic => topic.id),
+          category: "all",
+          animationMode: "dice",
+          soundOn: true,
+          noRepeat: true
+        };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        customTopics: state.customTopics,
+        history: state.history,
+        usedIds: state.usedIds,
+        selectedIds: state.selectedIds,
+        category: currentCategory,
+        animationMode,
+        soundOn: state.soundOn !== false,
+        noRepeat: state.noRepeat !== false
+      }));
+    }
+
+    function allTopics() {
+      return defaultTopics.concat(state.customTopics);
+    }
+
+    function filteredTopics() {
+      const topics = allTopics();
+      if (currentCategory === "all") return topics;
+      return topics.filter(topic => topic.category === currentCategory);
+    }
+
+    function isSelected(topic) {
+      return state.selectedIds.includes(topic.id);
+    }
+
+    function selectedTopics() {
+      return filteredTopics().filter(isSelected);
+    }
+
+    function syncSelections() {
+      const validIds = new Set(allTopics().map(topic => topic.id));
+      state.selectedIds = state.selectedIds.filter(id => validIds.has(id));
+    }
+
+    function setTopicSelected(id, checked) {
+      const ids = new Set(state.selectedIds);
+      if (checked) {
+        ids.add(id);
+      } else {
+        ids.delete(id);
+      }
+      state.selectedIds = [...ids];
+      state.usedIds = state.usedIds.filter(usedId => state.selectedIds.includes(usedId));
+      render();
+    }
+
+    function setVisibleSelection(checked) {
+      const ids = new Set(state.selectedIds);
+      filteredTopics().forEach(topic => {
+        if (checked) {
+          ids.add(topic.id);
+        } else {
+          ids.delete(topic.id);
+        }
+      });
+      state.selectedIds = [...ids];
+      state.usedIds = state.usedIds.filter(usedId => state.selectedIds.includes(usedId));
+      render();
+      showToast(checked ? "表示中のお題を入れました" : "表示中のお題を外しました");
+    }
+
+    function setAnimationMode(mode) {
+      animationMode = mode;
+      dice.classList.toggle("hidden", mode !== "dice");
+      roulette.classList.toggle("hidden", mode !== "roulette");
+      [...modeSwitch.querySelectorAll(".mode-button")].forEach(button => {
+        button.classList.toggle("active", button.dataset.mode === mode);
+      });
+      topicText.textContent = mode === "roulette" && !currentTopic ? "ルーレットを回す" : topicText.textContent;
+      saveState();
+    }
+
+    function setPage(page) {
+      pagePanels.forEach(panel => {
+        panel.classList.toggle("active", panel.dataset.pagePanel === page);
+      });
+      [...pageNav.querySelectorAll(".nav-button")].forEach(button => {
+        button.classList.toggle("active", button.dataset.page === page);
+      });
+    }
+
+    function speechGuideFor(topic) {
+      if (!topic) {
+        return {
+          opening: "「私が話したいのは...」で始めよう。",
+          detail: "理由や出来事を一つだけ選んで話そう。",
+          closing: "最後に「だから...です」でまとめよう。"
+        };
+      }
+
+      const opening = `「私が話したいのは、${topic.title}です。」でスタート。`;
+      const guides = {
+        daily: {
+          detail: "いつ・どこで・だれと、を一つ入れると場面が伝わります。",
+          closing: "聞いている人におすすめしたいことや、今の気持ちでしめよう。"
+        },
+        fun: {
+          detail: "もし本当にそうなったら何をするかを、1つだけ具体的に話そう。",
+          closing: "最後は「みんなならどうしますか？」で楽しく終われます。"
+        },
+        think: {
+          detail: "そう思った理由や、これからやってみたい行動を一つ入れよう。",
+          closing: "「これからは...したいです」と前向きにまとめよう。"
+        },
+        school: {
+          detail: "教室・休み時間・行事など、学校の場面を一つ思い出そう。",
+          closing: "クラスのみんなへの一言や、自分の目標でしめよう。"
+        },
+        custom: {
+          detail: "理由、出来事、気持ちの中から一つ選んでくわしく話そう。",
+          closing: "最後に分かったことや、みんなに伝えたいことを言おう。"
+        }
+      };
+      const guide = guides[topic.category] || guides.custom;
+      return { opening, detail: guide.detail, closing: guide.closing };
+    }
+
+    function renderSpeechGuide(topic) {
+      const guide = speechGuideFor(topic);
+      openingTip.textContent = guide.opening;
+      detailTip.textContent = guide.detail;
+      closingTip.textContent = guide.closing;
+    }
+
+    function drawDots() {
+      const patterns = {
+        1: [5],
+        2: [1, 9],
+        3: [1, 5, 9],
+        4: [1, 3, 7, 9],
+        5: [1, 3, 5, 7, 9],
+        6: [1, 3, 4, 6, 7, 9]
+      };
+      document.querySelectorAll(".face").forEach(face => {
+        const spots = patterns[face.dataset.face];
+        face.textContent = "";
+        for (let i = 1; i <= 9; i++) {
+          const dot = document.createElement("span");
+          if (spots.includes(i)) dot.className = "dot";
+          face.append(dot);
+        }
+      });
+    }
+
+    function renderDate() {
+      const today = new Date();
+      dateLine.textContent = new Intl.DateTimeFormat("ja-JP", {
+        month: "long",
+        day: "numeric",
+        weekday: "long"
+      }).format(today);
+    }
+
+    function renderTabs() {
+      [...tabs.querySelectorAll(".tab")].forEach(tab => {
+        const active = tab.dataset.category === currentCategory;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+      modeLabel.textContent = categoryLabels[currentCategory];
+    }
+
+    function renderList() {
+      syncSelections();
+      const topics = filteredTopics();
+      const activeTopics = selectedTopics();
+      topicList.textContent = "";
+      if (!topics.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "お題がありません";
+        topicList.append(empty);
+      }
+      topics.forEach(topic => {
+        const item = document.createElement("div");
+        item.className = "topic-item";
+        item.classList.toggle("unchecked", !isSelected(topic));
+
+        const check = document.createElement("input");
+        check.className = "topic-check";
+        check.type = "checkbox";
+        check.checked = isSelected(topic);
+        check.setAttribute("aria-label", `${topic.title}を抽選に入れる`);
+        check.addEventListener("change", () => setTopicSelected(topic.id, check.checked));
+
+        const body = document.createElement("div");
+        const name = document.createElement("div");
+        name.className = "topic-name";
+        name.textContent = topic.title;
+        const meta = document.createElement("div");
+        meta.className = "topic-meta";
+        meta.textContent = categoryLabels[topic.category] || "追加したお題";
+        body.append(name, meta);
+
+        const del = document.createElement("button");
+        del.className = "delete-button";
+        del.type = "button";
+        del.title = "削除";
+        del.setAttribute("aria-label", `${topic.title}を削除`);
+        del.textContent = "×";
+        del.disabled = topic.builtIn;
+        if (topic.builtIn) {
+          del.style.visibility = "hidden";
+        } else {
+          del.addEventListener("click", () => deleteCustomTopic(topic.id));
+        }
+
+        item.append(check, body, del);
+        topicList.append(item);
+      });
+
+      const remaining = activeTopics.filter(topic => !state.usedIds.includes(topic.id)).length;
+      counterText.textContent = `抽選に入るお題 ${activeTopics.length} / ${topics.length}`;
+      rollButton.disabled = activeTopics.length === 0 || isRolling;
+    }
+
+    function renderHistory() {
+      historyList.textContent = "";
+      if (!state.history.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "まだありません";
+        historyList.append(empty);
+        return;
+      }
+      state.history.forEach(title => {
+        const chip = document.createElement("span");
+        chip.className = "history-chip";
+        chip.textContent = title;
+        historyList.append(chip);
+      });
+    }
+
+    function renderControls() {
+      soundButton.textContent = state.soundOn !== false ? "♪" : "×";
+      soundButton.title = state.soundOn !== false ? "音を切る" : "音を鳴らす";
+      setAnimationMode(animationMode);
+    }
+
+    function render() {
+      renderTabs();
+      renderList();
+      renderHistory();
+      renderControls();
+      saveState();
+    }
+
+    function chooseTopic() {
+      const topics = selectedTopics();
+      if (!topics.length) return null;
+
+      let candidates = topics;
+      if (state.noRepeat !== false && topics.length > 1) {
+        candidates = topics.filter(topic => !state.usedIds.includes(topic.id));
+        if (!candidates.length) {
+          state.usedIds = [];
+          candidates = topics;
+          showToast("お題を一周しました");
+        }
+      }
+
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    function rotateDice() {
+      const x = 360 * (2 + Math.floor(Math.random() * 3)) + Math.floor(Math.random() * 120);
+      const y = 360 * (2 + Math.floor(Math.random() * 3)) + Math.floor(Math.random() * 120);
+      const z = 360 * Math.floor(Math.random() * 2);
+      dice.style.transform = `rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z}deg)`;
+    }
+
+    function rotateRoulette(finalSpin = false) {
+      rouletteAngle += 720 + Math.floor(Math.random() * 720);
+      if (finalSpin) rouletteAngle += 1080;
+      rouletteWheel.style.transform = `rotate(${rouletteAngle}deg)`;
+    }
+
+    function roll() {
+      if (isRolling) return;
+      const topics = selectedTopics();
+      if (!topics.length) {
+        showToast("抽選に入れるお題をチェックしてください");
+        return;
+      }
+
+      const winner = chooseTopic();
+      if (!winner) return;
+
+      isRolling = true;
+      rollButton.disabled = true;
+      resultKicker.textContent = "抽選中...";
+      dice.classList.remove("slowing", "settling");
+      rouletteWheel.classList.remove("slowing", "settling");
+      dice.classList.toggle("rolling", animationMode === "dice");
+      rouletteWheel.classList.toggle("rolling", animationMode === "roulette");
+      startRollingMusic();
+
+      const duration = 4300;
+      const started = performance.now();
+      const spinTopics = topics.slice();
+      let lastTick = 0;
+      let finished = false;
+
+      function updateSpinTopic() {
+        const randomTopic = spinTopics[Math.floor(Math.random() * spinTopics.length)];
+        topicText.textContent = randomTopic.title;
+        hintText.textContent = randomTopic.hint || "自分の言葉で短くまとめてみましょう。";
+        renderSpeechGuide(randomTopic);
+        if (animationMode === "dice") {
+          rotateDice();
+        } else {
+          rotateRoulette();
+        }
+      }
+
+      function setSuspensePace(progress) {
+        const slowing = progress > .45;
+        const almostThere = progress > .72;
+        dice.classList.toggle("rolling", animationMode === "dice" && !slowing);
+        dice.classList.toggle("slowing", animationMode === "dice" && slowing);
+        rouletteWheel.classList.toggle("rolling", animationMode === "roulette" && !slowing);
+        rouletteWheel.classList.toggle("slowing", animationMode === "roulette" && slowing);
+        if (almostThere) {
+          resultKicker.textContent = "ゆっくり止まります...";
+        }
+      }
+
+      function finishRoll() {
+        if (finished) return;
+        finished = true;
+        currentTopic = winner;
+        topicText.textContent = winner.title;
+        hintText.textContent = winner.hint || "自分の経験や理由を一つ入れて話してみましょう。";
+        renderSpeechGuide(winner);
+        resultKicker.textContent = "決定！";
+        dice.classList.remove("rolling", "slowing");
+        rouletteWheel.classList.remove("rolling", "slowing");
+        if (animationMode === "dice") {
+          dice.classList.add("settling");
+          rotateDice();
+          setTimeout(() => dice.classList.remove("settling"), 1700);
+        } else {
+          rouletteWheel.classList.add("settling");
+          rotateRoulette(true);
+          setTimeout(() => rouletteWheel.classList.remove("settling"), 2300);
+        }
+        stopRollingMusic(true);
+        burstConfetti();
+        markUsed(winner);
+        isRolling = false;
+        render();
+      }
+
+      function tick(now) {
+        const elapsed = now - started;
+        const progress = Math.min(elapsed / duration, 1);
+        const delay = 65 + Math.pow(progress, 2.25) * 480;
+        setSuspensePace(progress);
+        if (!lastTick || now - lastTick >= delay) {
+          updateSpinTopic();
+          lastTick = now;
+        }
+
+        if (elapsed < duration) {
+          rollTimer = requestAnimationFrame(tick);
+        } else {
+          finishRoll();
+        }
+      }
+
+      rollTimer = requestAnimationFrame(tick);
+    }
+
+    function markUsed(topic) {
+      state.usedIds = state.usedIds.filter(id => id !== topic.id).concat(topic.id);
+      state.history = [topic.title].concat(state.history.filter(title => title !== topic.title)).slice(0, 8);
+      saveState();
+    }
+
+    function addTopic(event) {
+      event.preventDefault();
+      const title = newTopicInput.value.trim();
+      if (!title) return;
+      const topic = {
+        id: `custom-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        title,
+        category: "custom",
+        hint: "理由やエピソードを一つ入れて、1分で話してみましょう。",
+        builtIn: false
+      };
+      state.customTopics.push(topic);
+      state.selectedIds.push(topic.id);
+      newTopicInput.value = "";
+      currentCategory = "custom";
+      showToast("追加しました");
+      render();
+    }
+
+    function deleteCustomTopic(id) {
+      state.customTopics = state.customTopics.filter(topic => topic.id !== id);
+      state.usedIds = state.usedIds.filter(usedId => usedId !== id);
+      state.selectedIds = state.selectedIds.filter(selectedId => selectedId !== id);
+      showToast("削除しました");
+      render();
+    }
+
+    function resetApp() {
+      const ok = confirm("追加したお題・履歴・チェック状態を消して、初期状態にもどしますか？");
+      if (!ok) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      currentCategory = "all";
+      animationMode = "dice";
+      currentTopic = null;
+      topicText.textContent = "サイコロを振る";
+      hintText.textContent = "ボタンを押すと、5年生が話しやすいお題がくるくる変わって決まります。";
+      resultKicker.textContent = "今日の主役トーク、いってみよう";
+      renderSpeechGuide(null);
+      render();
+    }
+
+    function ensureAudio() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioContext.state === "suspended") audioContext.resume();
+      return audioContext;
+    }
+
+    function tone(freq, start, length, type, volume) {
+      const ac = ensureAudio();
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
+      osc.connect(gain).connect(ac.destination);
+      osc.start(start);
+      osc.stop(start + length + 0.03);
+    }
+
+    function startRollingMusic() {
+      if (state.soundOn === false) return;
+      const ac = ensureAudio();
+      const notes = [523.25, 659.25, 783.99, 987.77, 880, 659.25];
+      const now = ac.currentTime;
+      for (let i = 0; i < 28; i++) {
+        tone(notes[i % notes.length], now + i * 0.09, 0.075, "triangle", 0.055);
+      }
+    }
+
+    function stopRollingMusic(fanfare) {
+      if (state.soundOn === false || !fanfare) return;
+      const ac = ensureAudio();
+      const now = ac.currentTime + 0.03;
+      [659.25, 783.99, 1046.5, 1318.51].forEach((note, i) => {
+        tone(note, now + i * 0.12, 0.22, "sine", 0.08);
+      });
+    }
+
+    function resizeCanvas() {
+      canvas.width = Math.floor(window.innerWidth * window.devicePixelRatio);
+      canvas.height = Math.floor(window.innerHeight * window.devicePixelRatio);
+      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+    }
+
+    function burstConfetti() {
+      const colors = ["#f26d5b", "#ffc94d", "#49b99f", "#3b6fd8", "#7566d9"];
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight * .34;
+      confettiBits = Array.from({ length: 95 }, () => ({
+        x: centerX + (Math.random() - .5) * 100,
+        y: centerY + (Math.random() - .5) * 40,
+        vx: (Math.random() - .5) * 9,
+        vy: -Math.random() * 8 - 3,
+        rot: Math.random() * Math.PI,
+        spin: (Math.random() - .5) * .28,
+        size: Math.random() * 8 + 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 90 + Math.random() * 30
+      }));
+      cancelAnimationFrame(confettiFrame);
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      confettiBits = confettiBits.filter(bit => bit.life > 0);
+      confettiBits.forEach(bit => {
+        bit.x += bit.vx;
+        bit.y += bit.vy;
+        bit.vy += .22;
+        bit.rot += bit.spin;
+        bit.life -= 1;
+        ctx.save();
+        ctx.translate(bit.x, bit.y);
+        ctx.rotate(bit.rot);
+        ctx.globalAlpha = Math.max(bit.life / 90, 0);
+        ctx.fillStyle = bit.color;
+        ctx.fillRect(-bit.size / 2, -bit.size / 2, bit.size, bit.size * .58);
+        ctx.restore();
+      });
+      if (confettiBits.length) {
+        confettiFrame = requestAnimationFrame(animateConfetti);
+      } else {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1500);
+    }
+
+    tabs.addEventListener("click", event => {
+      const tab = event.target.closest(".tab");
+      if (!tab) return;
+      currentCategory = tab.dataset.category;
+      state.usedIds = [];
+      render();
+    });
+
+    addForm.addEventListener("submit", addTopic);
+    rollButton.addEventListener("click", roll);
+    resetButton.addEventListener("click", resetApp);
+    selectVisibleButton.addEventListener("click", () => setVisibleSelection(true));
+    clearVisibleButton.addEventListener("click", () => setVisibleSelection(false));
+
+    pageNav.addEventListener("click", event => {
+      const button = event.target.closest(".nav-button");
+      if (!button) return;
+      setPage(button.dataset.page);
+    });
+
+    modeSwitch.addEventListener("click", event => {
+      const button = event.target.closest(".mode-button");
+      if (!button) return;
+      setAnimationMode(button.dataset.mode);
+      if (!currentTopic) {
+        topicText.textContent = animationMode === "roulette" ? "ルーレットを回す" : "サイコロを振る";
+      }
+    });
+
+    soundButton.addEventListener("click", () => {
+      state.soundOn = state.soundOn === false;
+      soundButton.textContent = state.soundOn ? "♪" : "×";
+      soundButton.title = state.soundOn ? "音を切る" : "音を鳴らす";
+      showToast(state.soundOn ? "音を鳴らします" : "音を切りました");
+      saveState();
+    });
+
+    screenButton.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+
+    drawDots();
+    renderDate();
+    resizeCanvas();
+    renderSpeechGuide(null);
+    render();
+  </script>
+</body>
+</html>
